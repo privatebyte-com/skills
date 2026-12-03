@@ -1,0 +1,61 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate SKILL.md frontmatter and structure
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+
+          skills_dir = "skills"
+          if not os.path.isdir(skills_dir):
+              print("ERROR: skills/ directory not found")
+              sys.exit(1)
+
+          skill_folders = sorted(
+              d for d in os.listdir(skills_dir)
+              if os.path.isdir(os.path.join(skills_dir, d))
+          )
+          if not skill_folders:
+              print("ERROR: no skills found in skills/")
+              sys.exit(1)
+
+          errors = []
+          for folder in skill_folders:
+              path = os.path.join(skills_dir, folder, "SKILL.md")
+              if not os.path.isfile(path):
+                  errors.append(f"{folder}: missing SKILL.md")
+                  continue
+              with open(path, "r", encoding="utf-8") as f:
+                  text = f.read()
+              m = re.match(r"^---\n(.*?)\n---\n(.*)", text, re.S)
+              if not m:
+                  errors.append(f"{folder}: invalid or missing YAML frontmatter")
+                  continue
+              fm, body = m.group(1), m.group(2).strip()
+              name_m = re.search(r"^name:\s*(.+)$", fm, re.M)
+              desc_m = re.search(r"^description:\s*(.+)$", fm, re.M)
+              if not name_m:
+                  errors.append(f"{folder}: missing 'name' in frontmatter")
+              elif name_m.group(1).strip().strip("'\"") != folder:
+                  errors.append(f"{folder}: frontmatter name '{name_m.group(1).strip()}' does not match directory '{folder}'")
+              if not desc_m or len(desc_m.group(1).strip()) < 20:
+                  errors.append(f"{folder}: missing or too-short 'description' in frontmatter")
+              if len(body) < 200:
+                  errors.append(f"{folder}: body is unexpectedly short ({len(body)} chars)")
+
+          if errors:
+              for e in errors:
+                  print("ERROR:", e)
+              sys.exit(1)
+
+          print(f"OK: validated {len(skill_folders)} skills: {', '.join(skill_folders)}")
+          EOF

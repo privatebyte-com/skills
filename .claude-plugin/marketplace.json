@@ -1,0 +1,39 @@
+{
+  "name": "privatebyte-skills",
+  "owner": {
+    "name": "PrivateByte Ltd",
+    "url": "https://privatebyte.com"
+  },
+  "metadata": {
+    "description": "Production-tested Agent Skills for Linux VPS migration, server hardening, post-quantum cryptography auditing, WireGuard CGNAT tunneling, proxy engineering, and PrivateByte Cloud MCP.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "privatebyte-infra",
+      "source": "./",
+      "description": "Linux infrastructure, zero-downtime data migration, PQC auditing, CGNAT WireGuard tunneling, proxy engineering, and PrivateByte Cloud MCP skills.",
+      "version": "1.0.0",
+      "author": {
+        "name": "PrivateByte Ltd",
+        "url": "https://privatebyte.com"
+      },
+      "homepage": "https://privatebyte.com",
+      "repository": "https://github.com/privatebyte-com/skills",
+      "license": "MIT",
+      "keywords": [
+        "vps",
+        "linux",
+        "migration",
+        "database-migration",
+        "wireguard",
+        "cgnat",
+        "post-quantum",
+        "security",
+        "proxies",
+        "mcp",
+        "privatebyte"
+      ]
+    }
+  ]
+}
