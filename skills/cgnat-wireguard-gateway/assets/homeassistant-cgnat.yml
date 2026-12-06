@@ -1,0 +1,26 @@
+services:
+  gateway:
+    image: ghcr.io/privatebyte-com/gateway:latest
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    volumes:
+      - ./wg0.conf:/etc/wireguard/wg0.conf:ro
+    ports:
+      # Optional local LAN access to Home Assistant (published on gateway, NOT on app)
+      - "8123:8123"
+    restart: unless-stopped
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    network_mode: "service:gateway"
+    depends_on:
+      - gateway
+    environment:
+      - TZ=UTC
+    volumes:
+      - ./ha-config:/config
+    restart: unless-stopped

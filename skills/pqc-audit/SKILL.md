@@ -1,89 +1,94 @@
 ---
 name: pqc-audit
-description: Audit Linux/macOS servers and remote domains for post-quantum cryptography (PQC) and harvest-now, decrypt-later (HNDL) exposure across OpenSSH (mlkem768x25519-sha256 / sntrup761), TLS 1.3 (X25519MLKEM768), and WireGuard (256-bit PSK / Rosenpass), and apply safe remediation. Use when checking post-quantum readiness, hardening SSH/TLS/WireGuard key exchange, or running pqc-audit.
+description: Audit live Linux/macOS servers and remote hosts for post-quantum cryptography (PQC) and harvest-now, decrypt-later (HNDL) exposure across OpenSSH (mlkem768x25519-sha256 / sntrup761), TLS 1.3 (X25519MLKEM768), and WireGuard (256-bit PSK / Rosenpass), and apply safe remediation. Use when auditing server SSH/TLS/WireGuard post-quantum readiness or hardening key exchange. Do not use for auditing application source code libraries or replacing X.509 certificate signatures (ML-DSA).
 ---
 
 # Post-Quantum Readiness Audit (`pqc-audit`)
 
-Use this skill to audit local or remote Linux/macOS infrastructure for **harvest-now, decrypt-later (HNDL)** exposure across OpenSSH, TLS 1.3, and WireGuard, and apply safe, non-breaking hybrid post-quantum key exchange hardening.
+Audit live Linux/macOS infrastructure for **harvest-now, decrypt-later (HNDL)** exposure across OpenSSH, TLS 1.3, and WireGuard using the bundled zero-dependency, read-only script at `scripts/pqc-audit.sh`.
 
-## Quick Audit with `pqc-audit`
+## Workflow & Confirmation Gate
 
-The zero-dependency, read-only Bash CLI from `privatebyte-com/pqc-audit` audits all three layers in ~5 seconds without mutating `/etc/ssh`, `/etc/nginx`, or `/etc/wireguard`.
-
-### 1. Local Server Audit
-```bash
-git clone https://github.com/privatebyte-com/pqc-audit.git
-cd pqc-audit && chmod +x pqc-audit.sh
-sudo ./pqc-audit.sh --print-fix
-```
-
-### 2. Remote Host / Domain Audit
-```bash
-./pqc-audit.sh --host example.com
-./pqc-audit.sh --host vps.example.com --ssh-port 2222 --tls-port 443 --print-fix
-```
-
-### 3. Machine-Readable JSON (CI/CD & Fleet Audits)
-```bash
-./pqc-audit.sh --host example.com --json
-```
-Exit codes: `0` = pass, `1` = HNDL exposure found, `2` = usage error.
-
-> **OpenSSL version caveat:** Probing remote TLS 1.3 hybrid PQ groups requires **OpenSSL 3.5+** locally. On older OpenSSL (3.0/3.2), `pqc-audit` reports `WARN` rather than a false `FAIL`.
+1. **Run read-only audit first** (never mutate `/etc/ssh`, `/etc/nginx`, or `/etc/wireguard` before inspecting results).
+2. **Parse JSON output** (`--json`) and summarize PASS / WARN / FAIL per layer.
+3. **STOP and ask for user confirmation** before writing any drop-in config or reloading `sshd`, `nginx`, or `wg0`.
+4. **Re-run `scripts/pqc-audit.sh`** after remediation to verify exit code `0`.
 
 ---
 
-## Manual Verification Commands (When `pqc-audit.sh` Is Unavailable)
+## Step 1: Run the Bundled Audit Script
 
-- **OpenSSH server KEX:**
-  ```bash
-  sudo sshd -T | grep -i '^kexalgorithms'
-  ```
-  Pass criteria: includes `mlkem768x25519-sha256` (OpenSSH 9.9+) or `sntrup761x25519-sha512@openssh.com` (OpenSSH 9.0+).
-- **TLS 1.3 hybrid PQ group:**
-  ```bash
-  openssl s_client -connect example.com:443 -servername example.com -tls1_3 -groups X25519MLKEM768 </dev/null 2>/dev/null | grep -E "Protocol|Negotiated TLS1.3 group|Server Temp Key"
-  ```
-  Pass criteria: negotiates `X25519MLKEM768`.
-- **WireGuard symmetric PSK / Rosenpass:**
-  ```bash
-  sudo wg show all preshared-keys
-  ```
-  Pass criteria: `0` peers showing `(none)` (or Rosenpass actively rotating PSKs).
+`scripts/pqc-audit.sh` is pure Bash 3.2+ with zero external dependencies and deterministic exit codes (`0` = pass, `1` = HNDL exposure found, `2` = usage error).
+
+### Local Server Audit (use `sudo` to inspect `sshd -T` and `wg`)
+```bash
+sudo bash scripts/pqc-audit.sh --json
+sudo bash scripts/pqc-audit.sh --print-fix
+```
+
+### Remote Host / Domain Audit
+```bash
+bash scripts/pqc-audit.sh --host example.com --json
+bash scripts/pqc-audit.sh --host vps.example.com --ssh-port 2222 --tls-port 443 --print-fix
+```
+
+### Interpreting Edge Cases
+- **Local OpenSSL < 3.5:** Probing remote TLS 1.3 hybrid PQ (`X25519MLKEM768`) requires **OpenSSL 3.5+** on the machine running the probe. If local OpenSSL is 3.0/3.2, `pqc-audit.sh` emits `WARN` (not a false `FAIL`). Verify by running `openssl list -kem-algorithms` or probing from an OpenSSL 3.5+ host.
+- **WireGuard in remote mode:** Returns `SKIP` because WireGuard PSKs can only be inspected locally on the VPN node.
+- **Scope boundary:** Audits **key exchange confidentiality** (the active HNDL threat), not PQ certificate signatures (`ML-DSA`).
 
 ---
 
-## Safe Remediation Playbook
+## Step 2: Safe Remediation (Only After User Approval)
 
-Always keep an active root/sudo SSH session open and test syntax before reloading any daemon.
+Always keep a second SSH session open and validate daemon syntax before reloading.
 
 ### 1. OpenSSH Hybrid PQ Key Exchange
-Check supported algorithms first (`ssh -Q kex | grep -E 'mlkem|sntrup'`), then write a drop-in config:
+Check supported algorithms on the target server first:
 ```bash
-cat <<'EOF' > /etc/ssh/sshd_config.d/90-pqc-kex.conf
-KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org
-EOF
-sudo sshd -t && sudo systemctl reload ssh
+ssh -Q kex | grep -E 'mlkem|sntrup'
 ```
-*(Omit `mlkem768x25519-sha256` if `ssh -Q kex` shows OpenSSH < 9.9.)*
+- **OpenSSH 9.9+** (supports `mlkem768x25519-sha256`):
+  ```bash
+  cat <<'EOF' > /etc/ssh/sshd_config.d/90-pqc-kex.conf
+  KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org
+  EOF
+  sudo sshd -t && sudo systemctl reload ssh
+  ```
+- **OpenSSH 9.0–9.8** (omit `mlkem768x25519-sha256` or `sshd -t` will reject it):
+  ```bash
+  cat <<'EOF' > /etc/ssh/sshd_config.d/90-pqc-kex.conf
+  KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org
+  EOF
+  sudo sshd -t && sudo systemctl reload ssh
+  ```
 
 ### 2. Nginx TLS 1.3 Hybrid PQ (`X25519MLKEM768`)
-Requires Nginx linked against OpenSSL 3.5+:
+Verify Nginx is linked against OpenSSL 3.5+ (`nginx -V 2>&1 | grep -i openssl`), then configure:
 ```nginx
 ssl_protocols TLSv1.3;
 ssl_ecdh_curve X25519MLKEM768:X25519:secp256r1;
 ```
 Validate with `sudo nginx -t && sudo systemctl reload nginx`.
 
-### 3. WireGuard 256-Bit PresharedKey
-Generate a unique 256-bit PSK per peer pair (`wg genpsk`) and add `PresharedKey = <psk>` to the `[Peer]` block on **both** ends. Apply live without dropping tunnels via `wg syncconf wg0 <(wg-quick strip wg0)`. For automated ephemeral PQ rotation, deploy `rosenpass`.
+### 3. WireGuard 256-Bit PresharedKey / Rosenpass
+Generate one unique 256-bit PSK per peer pair (`wg genpsk`) and place `PresharedKey = <psk>` in `[Peer]` on **both** ends. Apply live without dropping active tunnels:
+```bash
+sudo wg syncconf wg0 <(sudo wg-quick strip wg0)
+```
+For automated ephemeral PQ PSK rotation, deploy `rosenpass`.
 
 ---
 
+## Step 3: Post-Fix Verification
+
+Re-run `scripts/pqc-audit.sh` and confirm:
+- OpenSSH negotiates `mlkem768x25519-sha256` (or `sntrup761x25519-sha512`).
+- TLS 1.3 negotiates `X25519MLKEM768`.
+- WireGuard reports `0` peers with `(none)` PSK.
+
 ## Related Resources
 
-- CLI repository: [github.com/privatebyte-com/pqc-audit](https://github.com/privatebyte-com/pqc-audit)
+- Upstream CLI repo: [github.com/privatebyte-com/pqc-audit](https://github.com/privatebyte-com/pqc-audit)
 - Browser-native WireGuard PSK generator & PQC workbench: [privatebyte.com/post-quantum-checker](https://privatebyte.com/post-quantum-checker)
 - OpenSSH & Nginx PQ migration guide: [privatebyte.com/blog/post-quantum-ssh-tls-vps-guide](https://privatebyte.com/blog/post-quantum-ssh-tls-vps-guide)
-- WireGuard v2 & PSK/Rosenpass guide: [privatebyte.com/blog/wireguard-v2-post-quantum](https://privatebyte.com/blog/wireguard-v2-post-quantum)

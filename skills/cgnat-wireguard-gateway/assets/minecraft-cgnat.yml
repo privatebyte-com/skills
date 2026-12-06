@@ -1,0 +1,21 @@
+services:
+  gateway:
+    image: ghcr.io/privatebyte-com/gateway:latest
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    volumes:
+      - ./wg0.conf:/etc/wireguard/wg0.conf:ro
+    restart: unless-stopped
+
+  minecraft:
+    image: itzg/minecraft-server:latest
+    network_mode: "service:gateway"
+    depends_on: [gateway]
+    environment:
+      - EULA=TRUE
+      - MEMORY=4G
+    volumes:
+      - ./mc-data:/data
+    restart: unless-stopped

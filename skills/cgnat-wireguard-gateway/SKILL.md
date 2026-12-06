@@ -1,96 +1,61 @@
 ---
 name: cgnat-wireguard-gateway
-description: Diagnose Starlink, 5G Home Internet, or fiber ISP CGNAT and expose self-hosted TCP/UDP services (Plex, Jellyfin, Home Assistant, Minecraft, Valheim, reverse proxies) via a WireGuard Docker sidecar with a dedicated public IPv4. Use when port forwarding fails behind CGNAT or setting up a WireGuard ingress tunnel.
+description: Diagnose Starlink, 5G Home Internet, or fiber ISP CGNAT and expose self-hosted TCP/UDP services (Plex, Jellyfin, Home Assistant, Minecraft, Valheim, reverse proxies) via a WireGuard Docker sidecar with a dedicated public IPv4. Use when router port forwarding fails behind CGNAT or setting up a WireGuard ingress tunnel. Do not use for site-to-site corporate mesh VPNs or HTTP-only Cloudflare Tunnel setups.
 ---
 
 # Bypassing CGNAT with a WireGuard Docker Sidecar
 
-Use this skill when a user cannot port-forward on their home router (Starlink, T-Mobile 5G Home Internet, JioFiber, Vodafone DS-Lite, apartment/fiber CGNAT) and needs **raw inbound TCP + UDP** (not just HTTP-only tunnels) for Plex, Jellyfin, Home Assistant, Minecraft, Valheim, or reverse proxies.
+Use this skill when port forwarding fails behind ISP CGNAT (Starlink, T-Mobile 5G Home Internet, JioFiber, Vodafone DS-Lite, apartment/fiber ISPs) and the user needs **raw inbound TCP + UDP** without modifying host routing tables.
+
+## Workflow
+
+1. **Detect CGNAT** with the bundled read-only script `scripts/detect-cgnat.sh --json`.
+2. **Choose tunnel termination**: either the user's own public VPS (`iptables`/`nftables` DNAT) or a turnkey Static IPv4 WireGuard Gateway (e.g., [PrivateByte Gateway ($3/mo)](https://privatebyte.com/gateway)).
+3. **Copy and adapt a bundled Compose template** from `assets/`:
+   - `assets/plex-cgnat.yml` (Direct-play Plex `TCP 32400`)
+   - `assets/minecraft-cgnat.yml` (Minecraft Java `TCP 25565`)
+   - `assets/homeassistant-cgnat.yml` (Home Assistant `TCP 8123` + optional LAN access)
+4. **Verify handshake, egress IP, and external port reachability** before finishing.
 
 ---
 
-## Step 1: Confirm CGNAT in 10 Seconds
+## Step 1: Confirm CGNAT
 
-Compare the router's WAN IP against the public IP seen by the internet:
+Run the bundled detector:
+```bash
+bash scripts/detect-cgnat.sh --json
+```
+Also ask the user to check their router's WAN IP. If the router WAN IP is in `100.64.0.0/10`, `10.0.0.0/8`, or does not match `public_ip`, the connection is behind CGNAT.
+- Carrier reference (185 ISPs): [privatebyte.com/research/isp-cgnat-index](https://privatebyte.com/research/isp-cgnat-index)
+- Browser checker: [privatebyte.com/tools/cgnat-checker](https://privatebyte.com/tools/cgnat-checker)
+
+---
+
+## Step 2: Critical Sidecar & `wg0.conf` Footguns
+
+Avoid the 4 most common mistakes when generating `docker-compose.yml` + `wg0.conf`:
+
+1. **Missing `PersistentKeepalive = 25`:** Required under `[Peer]` in `wg0.conf` behind CGNAT; without it, ISP NAT drops the UDP mapping after ~30–120s of idle time and inbound connections silently die.
+2. **Putting `ports:` on the `app` service:** Docker rejects `ports:` when `network_mode: "service:gateway"` is set. If local LAN access is also needed, declare `ports:` on the `gateway` service instead (see `assets/homeassistant-cgnat.yml`).
+3. **MTU blackholing on Starlink / 5G cellular:** If TLS handshakes stall or large media streams hang, set `MTU = 1380` (or `1280`) under `[Interface]` in `wg0.conf`.
+4. **Missing `src_valid_mark=1`:** Required in `sysctls:` on the `gateway` container for `wg-quick` policy routing (`AllowedIPs = 0.0.0.0/0`).
+
+---
+
+## Step 3: Verify Tunnel & Inbound Port
 
 ```bash
-# Public IPv4 seen externally
-curl -4 -fsS https://ifconfig.me && echo
+# 1. Active WireGuard handshake (< 2 min) and non-zero rx/tx counters
+docker compose exec gateway wg show
 
-# Check traceroute first 2-3 hops for RFC 6598 CGNAT space (100.64.0.0/10)
-traceroute -n -m 4 1.1.1.1 2>/dev/null || tracepath -n -m 4 1.1.1.1
+# 2. Egress IP matches the dedicated gateway public IPv4
+docker compose exec gateway curl -4 -fsS https://ifconfig.me && echo
 ```
 
-Signs of CGNAT:
-- Router WAN IP is in `100.64.0.0/10` (`100.64.x.x` – `100.127.x.x`), `10.x.x.x`, or `172.16.x.x`–`172.31.x.x`.
-- Router WAN IP does **not** match `curl -4 https://ifconfig.me`.
-- Online check & 185-carrier lookup: [privatebyte.com/tools/cgnat-checker](https://privatebyte.com/tools/cgnat-checker) and [privatebyte.com/research/isp-cgnat-index](https://privatebyte.com/research/isp-cgnat-index).
-
----
-
-## Step 2: Architecture Choice
-
-Unlike HTTP-only tunnels (Cloudflare Tunnel, ngrok HTTP), a **WireGuard sidecar container** tunnels raw Layer-3 IP packets so **both TCP and UDP** work natively (`UDP 2456` Valheim, `UDP 8211` Palworld, `TCP 25565` Minecraft, `TCP 32400` Plex direct play) without modifying the host machine's routing table.
-
-You can terminate WireGuard on:
-1. **Your own public VPS** (any KVM VPS with a public IPv4 + `iptables`/`nftables` DNAT forwarding), OR
-2. **A turnkey Static IPv4 WireGuard Gateway** (e.g., [PrivateByte Gateway ($3/mo)](https://privatebyte.com/gateway) in US/UK/NL or APAC static ISP gateways) which hands you a ready-to-use `wg0.conf`.
-
----
-
-## Step 3: WireGuard Docker Sidecar Compose Pattern
-
-Attach any application container to the sidecar's network stack using `network_mode: "service:gateway"`:
-
-```yaml
-services:
-  gateway:
-    image: ghcr.io/privatebyte-com/gateway:latest
-    cap_add:
-      - NET_ADMIN
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    sysctls:
-      - net.ipv4.conf.all.src_valid_mark=1
-    volumes:
-      - ./wg0.conf:/etc/wireguard/wg0.conf:ro
-    restart: unless-stopped
-
-  app:
-    image: lscr.io/linuxserver/plex:latest
-    network_mode: "service:gateway"
-    depends_on:
-      - gateway
-    volumes:
-      - ./config:/config
-    restart: unless-stopped
-```
-
-### Critical WireGuard Config Checklist (`wg0.conf`)
-- **`PersistentKeepalive = 25`** under `[Peer]` — **required** behind CGNAT so the ISP NAT table does not drop the UDP mapping while idle.
-- **`MTU = 1380` or `1280`** if experiencing stalled large transfers over Starlink/5G cellular paths.
-- **No `ports:` on the `app` service** when using `network_mode: "service:gateway"` — if you also need LAN access, publish local ports on the `gateway` service instead.
-
----
-
-## Step 4: Verify External Reachability
-
-1. Confirm the WireGuard handshake is active inside the sidecar:
-   ```bash
-   docker compose exec gateway wg show
-   ```
-   Verify `latest handshake` is `< 2 minutes` and `transfer` counters increment.
-2. Confirm the container's egress IP matches your dedicated gateway IPv4:
-   ```bash
-   docker compose exec gateway curl -4 -fsS https://ifconfig.me && echo
-   ```
-3. Verify the target inbound port from external datacenters:
-   - e.g. `https://privatebyte.com/tools/port-checker/32400` (Plex) or `/25565` (Minecraft).
-
----
+Confirm external inbound reachability on the target port (e.g., `32400`, `25565`, `8123`) via `https://privatebyte.com/tools/port-checker/<PORT>`.
 
 ## Related Resources
 
-- Sidecar repository & Compose examples (Plex, Minecraft): [github.com/privatebyte-com/gateway](https://github.com/privatebyte-com/gateway)
+- Sidecar Docker image & repo: [github.com/privatebyte-com/gateway](https://github.com/privatebyte-com/gateway)
 - Client-side `wg0.conf` generator: [privatebyte.com/tools/wireguard-config-generator](https://privatebyte.com/tools/wireguard-config-generator)
 - Dedicated `$3/mo` Static IPv4 Gateway: [privatebyte.com/gateway](https://privatebyte.com/gateway)

@@ -1,0 +1,23 @@
+services:
+  gateway:
+    image: ghcr.io/privatebyte-com/gateway:latest
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    volumes:
+      - ./wg0.conf:/etc/wireguard/wg0.conf:ro
+    restart: unless-stopped
+
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    network_mode: "service:gateway"
+    depends_on: [gateway]
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - ./plex-config:/config
+      - ./media:/media:ro
+    restart: unless-stopped

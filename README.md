@@ -40,14 +40,14 @@ npx skills add privatebyte-com/skills --skill privatebyte-cloud
 
 ## Included Skills
 
-| Skill | Category | What It Teaches Your Agent |
-| :--- | :--- | :--- |
-| [`vps-migration`](skills/vps-migration/SKILL.md) | Migration & Data | Zero-downtime Linux VPS, PostgreSQL/MySQL/Redis, Docker volume, Nginx/TLS, and DNS cutover runbook with verification and rollback. |
-| [`vps-hardening`](skills/vps-hardening/SKILL.md) | Security & Ops | Zero-lockout Ubuntu/Debian KVM VPS hardening: SSH key-only auth, `sshd -t` safety checks, UFW, fail2ban, sysctl, unattended upgrades. |
-| [`pqc-audit`](skills/pqc-audit/SKILL.md) | Cryptography | Audit OpenSSH (`mlkem768`), TLS 1.3 (`X25519MLKEM768`), and WireGuard PSK/Rosenpass for harvest-now, decrypt-later (HNDL) exposure and apply safe fixes. |
-| [`cgnat-wireguard-gateway`](skills/cgnat-wireguard-gateway/SKILL.md) | Networking | Diagnose Starlink/5G/ISP CGNAT and expose Plex, Jellyfin, Home Assistant, or game servers via a WireGuard Docker sidecar with raw TCP + UDP. |
-| [`proxy-integration`](skills/proxy-integration/SKILL.md) | Scraping & Automation | Wire HTTP/SOCKS5 rotating and sticky proxies cleanly in Python (`httpx`, `playwright`) and Node.js (`undici`, `playwright`) with backoff and leak checks. |
-| [`privatebyte-cloud`](skills/privatebyte-cloud/SKILL.md) | Cloud & MCP | Provision and manage unmetered KVM NVMe VPS instances (US/UK/NL), `$3/mo` WireGuard Static IPv4 Gateways, and non-expiring proxies via `mcp.privatebyte.com`. |
+| Skill | Category | Bundled Tools & Assets | What It Teaches Your Agent |
+| :--- | :--- | :--- | :--- |
+| [`vps-migration`](skills/vps-migration/SKILL.md) | Migration & Data | `scripts/preflight.sh`, `scripts/verify-cutover.sh`, `references/postgres-logical-replication.md` | Zero-downtime Linux VPS, PostgreSQL/MySQL/SQLite/Redis, Docker volume, Nginx/TLS, and DNS cutover with confirmation gates and rollback. |
+| [`vps-hardening`](skills/vps-hardening/SKILL.md) | Security & Ops | `scripts/hardening-audit.sh` | Zero-lockout Ubuntu/Debian KVM hardening including Ubuntu 24.04 `ssh.socket` and Docker+UFW bypass fixes. |
+| [`pqc-audit`](skills/pqc-audit/SKILL.md) | Cryptography | `scripts/pqc-audit.sh` | Audit live OpenSSH (`mlkem768`), TLS 1.3 (`X25519MLKEM768`), and WireGuard PSK/Rosenpass for HNDL exposure and apply safe fixes. |
+| [`cgnat-wireguard-gateway`](skills/cgnat-wireguard-gateway/SKILL.md) | Networking | `scripts/detect-cgnat.sh`, `assets/{plex,minecraft,homeassistant}-cgnat.yml` | Diagnose Starlink/5G/ISP CGNAT and expose raw TCP + UDP services via a WireGuard Docker sidecar. |
+| [`proxy-integration`](skills/proxy-integration/SKILL.md) | Scraping & Automation | `scripts/test-proxy.py` | Wire HTTP/`socks5h://` proxies in Python, Node.js, and Playwright with DNS-leak checks, Chromium SOCKS5 auth fixes, and backoff. |
+| [`privatebyte-cloud`](skills/privatebyte-cloud/SKILL.md) | Cloud & MCP | `references/mcp-workflows.md` | Provision KVM NVMe VPS instances (US/UK/NL), `$3/mo` WireGuard Gateways, and non-expiring proxies via `mcp.privatebyte.com`. |
 
 ---
 
