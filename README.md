@@ -1,12 +1,23 @@
-# PrivateByte Agent Skills
+<p align="center">
+  <img src="assets/banner.svg" alt="PrivateByte Agent Skills - Production SKILL.md + scripts for VPS migration, PQC, CGNAT & Cloud MCP" width="100%" />
+</p>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-111214?labelColor=090a0b&color=2b2d30)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/standard-Agent%20Skills-111214?labelColor=090a0b&color=2b2d30)](https://agentskills.io)
-[![Validate Skills](https://github.com/privatebyte-com/skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/privatebyte-com/skills/actions/workflows/validate-skills.yml)
+<p align="center">
+  <a href="https://github.com/privatebyte-com/skills/actions/workflows/validate-skills.yml"><img src="https://github.com/privatebyte-com/skills/actions/workflows/validate-skills.yml/badge.svg" alt="Validate Skills CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111214?labelColor=090a0b&amp;color=2b2d30" alt="MIT License" /></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-Agent%20Skills-111214?labelColor=090a0b&amp;color=2b2d30" alt="Agent Skills Standard" /></a>
+  <img src="https://img.shields.io/badge/skills-6-111214?labelColor=090a0b&amp;color=2b2d30" alt="6 Skills" />
+  <img src="https://img.shields.io/badge/scripts-zero--dep-111214?labelColor=090a0b&amp;color=2b2d30" alt="Zero-Dependency Scripts" />
+  <a href="https://mcp.privatebyte.com"><img src="https://img.shields.io/badge/MCP-Streamable%20HTTP-111214?labelColor=090a0b&amp;color=2b2d30" alt="Streamable HTTP MCP" /></a>
+</p>
 
-Production-tested **Agent Skills** (`SKILL.md`) for Linux infrastructure, zero-downtime data & VPS migrations, post-quantum cryptography auditing, CGNAT/WireGuard tunneling, proxy engineering, and PrivateByte Cloud MCP automation.
+<p align="center">
+  Production-tested <strong>Agent Skills</strong> (<code>SKILL.md</code> + bundled zero-dependency scripts &amp; templates) for <strong>Linux VPS migration</strong>, <strong>server hardening</strong>, <strong>post-quantum auditing</strong>, <strong>CGNAT WireGuard tunneling</strong>, <strong>proxy engineering</strong>, and <strong>PrivateByte Cloud MCP</strong>.
+</p>
 
-Works with **Claude Code**, **Cursor**, **OpenAI Codex**, **Antigravity**, **Gemini CLI**, **Windsurf**, and any agent supporting the [Agent Skills](https://agentskills.io) format or [`skills.sh`](https://skills.sh).
+<p align="center">
+  Works with <strong>Claude Code</strong> · <strong>Cursor</strong> · <strong>OpenAI Codex</strong> · <strong>Antigravity</strong> · <strong>Gemini CLI</strong> · <strong>Windsurf</strong>
+</p>
 
 ---
 
@@ -38,6 +49,12 @@ npx skills add privatebyte-com/skills --skill privatebyte-cloud
 
 ---
 
+## Skill Architecture
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="Six PrivateByte infrastructure skills with bundled scripts and assets" width="100%" />
+</p>
+
 ## Included Skills
 
 | Skill | Category | Bundled Tools & Assets | What It Teaches Your Agent |
@@ -48,6 +65,19 @@ npx skills add privatebyte-com/skills --skill privatebyte-cloud
 | [`cgnat-wireguard-gateway`](skills/cgnat-wireguard-gateway/SKILL.md) | Networking | `scripts/detect-cgnat.sh`, `assets/{plex,minecraft,homeassistant}-cgnat.yml` | Diagnose Starlink/5G/ISP CGNAT and expose raw TCP + UDP services via a WireGuard Docker sidecar. |
 | [`proxy-integration`](skills/proxy-integration/SKILL.md) | Scraping & Automation | `scripts/test-proxy.py` | Wire HTTP/`socks5h://` proxies in Python, Node.js, and Playwright with DNS-leak checks, Chromium SOCKS5 auth fixes, and backoff. |
 | [`privatebyte-cloud`](skills/privatebyte-cloud/SKILL.md) | Cloud & MCP | `references/mcp-workflows.md` | Provision KVM NVMe VPS instances (US/UK/NL), `$3/mo` WireGuard Gateways, and non-expiring proxies via `mcp.privatebyte.com`. |
+
+---
+
+## Safety-First Design
+
+<p align="center">
+  <img src="assets/workflow.svg" alt="Safety-first agent execution loop: Read-only audit, human confirmation gate, apply and smoke test" width="100%" />
+</p>
+
+Every skill in this repo follows three rules:
+- **Deterministic scripts for fragile checks:** Read-only Bash/Python scripts emit structured output before any config is touched.
+- **Explicit human confirmation gates:** Agents stop before disabling root SSH, enabling `ufw`, flipping DNS, or calling billable MCP endpoints.
+- **Precision routing:** Every `SKILL.md` includes negative triggers (`Do not use for...`) to prevent false activations in multi-skill setups.
 
 ---
 
@@ -64,8 +94,6 @@ npx skills add privatebyte-com/skills --skill privatebyte-cloud
 
 ## Contributing
 
-PRs for new infrastructure, migration, security, and self-hosting skills are welcome. Every skill lives in `skills/<skill-name>/SKILL.md` with valid YAML frontmatter (`name`, `description`) and must pass `.github/workflows/validate-skills.yml`.
+PRs for new infrastructure, migration, security, and self-hosting skills are welcome. Every skill lives in `skills/<skill-name>/SKILL.md` with valid YAML frontmatter (`name`, `description`) and must pass [`.github/workflows/validate-skills.yml`](.github/workflows/validate-skills.yml).
 
-## License
-
-MIT — Maintained by [PrivateByte](https://privatebyte.com).
+Maintained by [PrivateByte](https://privatebyte.com) · Licensed under [MIT](LICENSE).

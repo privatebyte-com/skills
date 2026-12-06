@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 228" width="1000" height="228" role="img" aria-label="Safe Agent Execution Workflow">
+  <rect width="1000" height="228" rx="12" fill="#000000"/>
+  <rect x="1" y="1" width="998" height="226" rx="11" fill="none" stroke="#232428"/>
+  <text x="500" y="36" text-anchor="middle" fill="#a1a4a9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" letter-spacing="1.6">SAFETY-FIRST AGENT EXECUTION LOOP</text>
+
+  <g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">
+    <rect x="32" y="60" width="280" height="136" rx="10" fill="#0e0f11" stroke="#232428"/>
+    <text x="54" y="90" fill="#a1a4a9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.2">STEP 01 / READ-ONLY</text>
+    <text x="54" y="118" fill="#f6f7f9" font-size="18.5" font-weight="600">Audit &amp; Inventory</text>
+    <text x="54" y="146" fill="#a1a4a9" font-size="13">Runs bundled zero-dependency</text>
+    <text x="54" y="164" fill="#a1a4a9" font-size="13">scripts with structured output.</text>
+
+    <path d="M322 128 H348 M342 122 L348 128 L342 134" fill="none" stroke="#6f7075" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="360" y="60" width="280" height="136" rx="10" fill="#0e0f11" stroke="#3a3b42"/>
+    <text x="382" y="90" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.2">STEP 02 / HUMAN GATE</text>
+    <text x="382" y="118" fill="#f6f7f9" font-size="18.5" font-weight="600">Plan &amp; Confirm</text>
+    <text x="382" y="146" fill="#a1a4a9" font-size="13">Stops before mutating SSH, UFW,</text>
+    <text x="382" y="164" fill="#a1a4a9" font-size="13">DNS, databases, or billing.</text>
+
+    <path d="M650 128 H676 M670 122 L676 128 L670 134" fill="none" stroke="#6f7075" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="688" y="60" width="280" height="136" rx="10" fill="#0e0f11" stroke="#232428"/>
+    <text x="710" y="90" fill="#a1a4a9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.2">STEP 03 / VERIFY</text>
+    <text x="710" y="118" fill="#f6f7f9" font-size="18.5" font-weight="600">Apply &amp; Smoke Test</text>
+    <text x="710" y="146" fill="#a1a4a9" font-size="13">Re-runs audit &amp; cutover checks</text>
+    <text x="710" y="164" fill="#a1a4a9" font-size="13">with a clean rollback path.</text>
+  </g>
+</svg>

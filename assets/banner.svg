@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="PrivateByte Agent Skills Banner">
+  <rect width="1200" height="420" fill="#000000"/>
+  <text x="72" y="76" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="600" letter-spacing="5.2">PRIVATEBYTE</text>
+  <text x="72" y="194" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="74" font-weight="800" letter-spacing="-3.0">agent skills</text>
+  <text x="72" y="250" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="22" letter-spacing="-0.2">
+    <tspan fill="#8a8a8e">Production </tspan><tspan fill="#ffffff" font-weight="600">SKILL.md + scripts</tspan><tspan fill="#8a8a8e"> for</tspan>
+  </text>
+  <text x="72" y="282" fill="#8a8a8e" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="22" letter-spacing="-0.2">VPS migration, PQC, CGNAT &amp; Cloud MCP.</text>
+  <text x="72" y="336" fill="#525257" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" letter-spacing="0.4">CLAUDE CODE · CURSOR · CODEX · ANTIGRAVITY · GEMINI CLI</text>
+
+  <rect x="572" y="74" width="556" height="270" rx="18" fill="#0e0f11" stroke="#232428" stroke-width="1.5"/>
+  <circle cx="606" cy="106" r="6" fill="#525257"/>
+  <circle cx="628" cy="106" r="6" fill="#525257"/>
+  <circle cx="650" cy="106" r="6" fill="#525257"/>
+  <text x="1098" y="111" text-anchor="end" fill="#6f7075" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">npx skills</text>
+  <line x1="573" y1="132" x2="1127" y2="132" stroke="#1d1e22" stroke-width="1.2"/>
+
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15">
+    <text x="604" y="168"><tspan fill="#6f7075">$ </tspan><tspan fill="#ffffff" font-weight="600">npx skills add privatebyte-com/skills</tspan></text>
+    <text x="604" y="204"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> vps-migration</tspan><tspan fill="#525257">           preflight.sh</tspan></text>
+    <text x="604" y="230"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> vps-hardening</tspan><tspan fill="#525257">           hardening-audit.sh</tspan></text>
+    <text x="604" y="256"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> pqc-audit</tspan><tspan fill="#525257">               pqc-audit.sh</tspan></text>
+    <text x="604" y="282"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> cgnat-wireguard-gateway</tspan><tspan fill="#525257"> detect-cgnat.sh</tspan></text>
+    <text x="604" y="308"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> proxy-integration</tspan><tspan fill="#525257">       test-proxy.py</tspan></text>
+  </g>
+
+  <rect x="916" y="314" width="232" height="54" rx="27" fill="#ffffff"/>
+  <path d="M948 341 l6 6 l13 -13" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="980" y="348" fill="#000000" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="18.5" font-weight="700">6 skills live</text>
+</svg>
