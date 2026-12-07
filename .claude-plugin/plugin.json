@@ -1,7 +1,7 @@
 {
   "name": "privatebyte-infra",
-  "version": "1.0.0",
-  "description": "Production-tested Agent Skills for Linux VPS migration, server hardening, PQC auditing, WireGuard CGNAT tunneling, proxy engineering, and PrivateByte Cloud MCP.",
+  "version": "1.1.0",
+  "description": "Production-tested Agent Skills for Linux VPS migration, server hardening, PQC auditing, WireGuard CGNAT tunneling, proxy engineering, 28 structured web scraping APIs, and PrivateByte Cloud MCP.",
   "author": {
     "name": "PrivateByte Ltd",
     "url": "https://privatebyte.com"

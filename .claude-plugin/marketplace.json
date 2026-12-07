@@ -5,15 +5,15 @@
     "url": "https://privatebyte.com"
   },
   "metadata": {
-    "description": "Production-tested Agent Skills for Linux VPS migration, server hardening, post-quantum cryptography auditing, WireGuard CGNAT tunneling, proxy engineering, and PrivateByte Cloud MCP.",
-    "version": "1.0.0"
+    "description": "Production-tested Agent Skills for Linux VPS migration, server hardening, post-quantum cryptography auditing, WireGuard CGNAT tunneling, proxy engineering, 28 structured web scraping APIs, and PrivateByte Cloud MCP.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "privatebyte-infra",
       "source": "./",
-      "description": "Linux infrastructure, zero-downtime data migration, PQC auditing, CGNAT WireGuard tunneling, proxy engineering, and PrivateByte Cloud MCP skills.",
-      "version": "1.0.0",
+      "description": "Linux infrastructure, zero-downtime data migration, PQC auditing, CGNAT WireGuard tunneling, proxy engineering, structured web scraping APIs, and PrivateByte Cloud MCP skills.",
+      "version": "1.1.0",
       "author": {
         "name": "PrivateByte Ltd",
         "url": "https://privatebyte.com"
@@ -31,6 +31,8 @@
         "post-quantum",
         "security",
         "proxies",
+        "web-scraping",
+        "scraping-api",
         "mcp",
         "privatebyte"
       ]
