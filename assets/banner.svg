@@ -1,30 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="PrivateByte Agent Skills Banner">
-  <rect width="1200" height="420" fill="#000000"/>
-  <text x="72" y="76" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="600" letter-spacing="5.2">PRIVATEBYTE</text>
-  <text x="72" y="194" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="74" font-weight="800" letter-spacing="-3.0">agent skills</text>
-  <text x="72" y="250" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="22" letter-spacing="-0.2">
-    <tspan fill="#8a8a8e">Production </tspan><tspan fill="#ffffff" font-weight="600">SKILL.md + scripts</tspan><tspan fill="#8a8a8e"> for</tspan>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="Agent Skills.">
+  <rect width="1280" height="560" rx="22" fill="#000000"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="558.5" rx="21.25" fill="none" stroke="#1c1c20" stroke-width="1.5"/>
+
+  <!-- Wordmark -->
+  <text x="72" y="72" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="5.5">PRIVATEBYTE</text>
+
+  <!-- Large bold headline -->
+  <text x="72" y="198" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="86" font-weight="700" letter-spacing="-2.8">Agent Skills.</text>
+
+  <!-- Two-tone subtitle (muted + bold white) -->
+  <text x="72" y="256" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="25">
+    <tspan fill="#8e8e93" font-weight="400">Production skills for Linux, PQC, </tspan><tspan fill="#ffffff" font-weight="600">WireGuard CGNAT &amp; Cloud MCP.</tspan>
   </text>
-  <text x="72" y="282" fill="#8a8a8e" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="22" letter-spacing="-0.2">VPS migration, PQC, CGNAT &amp; Cloud MCP.</text>
-  <text x="72" y="336" fill="#525257" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" letter-spacing="0.4">CLAUDE CODE · CURSOR · CODEX · ANTIGRAVITY · GEMINI CLI</text>
 
-  <rect x="572" y="74" width="556" height="270" rx="18" fill="#0e0f11" stroke="#232428" stroke-width="1.5"/>
-  <circle cx="606" cy="106" r="6" fill="#525257"/>
-  <circle cx="628" cy="106" r="6" fill="#525257"/>
-  <circle cx="650" cy="106" r="6" fill="#525257"/>
-  <text x="1098" y="111" text-anchor="end" fill="#6f7075" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">npx skills</text>
-  <line x1="573" y1="132" x2="1127" y2="132" stroke="#1d1e22" stroke-width="1.2"/>
+  <!-- Clean dark terminal card -->
+  <rect x="72" y="312" width="1136" height="192" rx="20" fill="#0d0d10" stroke="#26262b" stroke-width="1.5"/>
+  <line x1="72" y1="376" x2="1208" y2="376" stroke="#1e1e23" stroke-width="1.2"/>
 
-  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15">
-    <text x="604" y="168"><tspan fill="#6f7075">$ </tspan><tspan fill="#ffffff" font-weight="600">npx skills add privatebyte-com/skills</tspan></text>
-    <text x="604" y="204"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> vps-migration</tspan><tspan fill="#525257">           preflight.sh</tspan></text>
-    <text x="604" y="230"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> vps-hardening</tspan><tspan fill="#525257">           hardening-audit.sh</tspan></text>
-    <text x="604" y="256"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> pqc-audit</tspan><tspan fill="#525257">               pqc-audit.sh</tspan></text>
-    <text x="604" y="282"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> cgnat-wireguard-gateway</tspan><tspan fill="#525257"> detect-cgnat.sh</tspan></text>
-    <text x="604" y="308"><tspan fill="#ffffff" font-weight="600">✓</tspan><tspan fill="#a1a4a9"> proxy-integration</tspan><tspan fill="#525257">       test-proxy.py</tspan></text>
-  </g>
+  <!-- Window dots -->
+  <circle cx="108" cy="344" r="6.5" fill="#43434a"/>
+  <circle cx="131" cy="344" r="6.5" fill="#43434a"/>
+  <circle cx="154" cy="344" r="6.5" fill="#43434a"/>
 
-  <rect x="916" y="314" width="232" height="54" rx="27" fill="#ffffff"/>
-  <path d="M948 341 l6 6 l13 -13" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="980" y="348" fill="#000000" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="18.5" font-weight="700">6 skills live</text>
+  <!-- Right terminal tag -->
+  <text x="1174" y="350" text-anchor="end" fill="#8e8e93" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="18" font-weight="500">&lt;/&gt; SKILL.md</text>
+
+  <!-- Terminal command lines -->
+  <text x="104" y="428" xml:space="preserve" fill="#f5f5f7" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="23" font-weight="500">npx skills add github.com/privatebyte-com/skills</text>
+  <text x="104" y="468" xml:space="preserve" fill="#7c7c85" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="23" font-weight="400">  # Claude Code · Codex · Gemini CLI · OpenCode</text>
 </svg>
